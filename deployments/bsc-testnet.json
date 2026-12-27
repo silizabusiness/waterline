@@ -3,10 +3,9 @@
   "chainId": 97,
   "rpcUrl": "https://bsc-testnet-rpc.publicnode.com",
   "relayerUrl": "https://relayer.testnet.zama.org",
-  "status": "ready-to-broadcast-awaiting-faucet-tbnb",
+  "status": "live-on-bsc-testnet",
   "deployer": "0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D",
-  "faucetBlocker": "All BSC Testnet tBNB faucets (bnbchain.org/en/testnet-faucet, QuickNode, Google Cloud Web3) require human captcha/login. Once ~0.05 tBNB lands on the deployer address, run `forge script script/DeployWaterline.s.sol --rpc-url https://bsc-testnet-rpc.publicnode.com --broadcast`.",
-  "waterlineDeal": null,
+  "waterlineDeal": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
   "zamaProtocol": {
     "cUSDCMock": "0xbD875FBC6048461f703691793049Da082CeF9e78",
     "usdcMockUnderlying": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
@@ -44,5 +43,159 @@
         "depthHcu": 369000
       }
     }
-  }
+  },
+  "faucetFunding": {
+    "amount": "0.001 tBNB",
+    "tx": "0x719f751ddcdca1ee60b93d76f3cb1f6d0bd538cf50e40126742d79bcf40357d9",
+    "blockNumber": 150961114,
+    "bscscan": "https://testnet.bscscan.com/tx/0x719f751ddcdca1ee60b93d76f3cb1f6d0bd538cf50e40126742d79bcf40357d9"
+  },
+  "waterlineDealBscscan": "https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+  "deploymentBlock": 150962080,
+  "deploymentTx": "0x4efc368a69287b4d00bea4417a943d752058df3851c996a4073a3be69a316693",
+  "bytecodeVerification": {
+    "runtimeBytes": 13635,
+    "matchesLocalBuild": "identical except the 5 immutable slots, which hold cUSDCMock 0xbD875FBC6048461f703691793049Da082CeF9e78",
+    "token()": "0xbD875FBC6048461f703691793049Da082CeF9e78"
+  },
+  "gasNote": "First broadcast attempt (EIP-1559, maxPriorityFeePerGas = 1 wei) stayed pending and was never mined; replaced at nonce 0 by a legacy transaction at 0.11 gwei, which confirmed. All later transactions used legacy 0.11 gwei.",
+  "liveTransactions": [
+    {
+      "step": "deploy WaterlineDeal (legacy tx, 0.11 gwei)",
+      "hash": "0x4efc368a69287b4d00bea4417a943d752058df3851c996a4073a3be69a316693",
+      "status": "success",
+      "blockNumber": 150962080,
+      "gasUsed": 3087775,
+      "gasPriceWei": "110000000",
+      "to": null,
+      "bscscan": "https://testnet.bscscan.com/tx/0x4efc368a69287b4d00bea4417a943d752058df3851c996a4073a3be69a316693"
+    },
+    {
+      "step": "USDCMock.mint(deployer, 1,000 USDCMock)",
+      "hash": "0xbf549a55554fc95463a5280f7abe7015845510dff2b8609669f4f10319839d6b",
+      "status": "success",
+      "blockNumber": 150962136,
+      "gasUsed": 52575,
+      "gasPriceWei": "110000000",
+      "to": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
+      "bscscan": "https://testnet.bscscan.com/tx/0xbf549a55554fc95463a5280f7abe7015845510dff2b8609669f4f10319839d6b"
+    },
+    {
+      "step": "USDCMock.approve(cUSDCMock, 1,000 USDCMock)",
+      "hash": "0x80aaa7b3164a1d0c9db00166b31af25799da52ba313aa7ec6c5ff990e31259ab",
+      "status": "success",
+      "blockNumber": 150962141,
+      "gasUsed": 46892,
+      "gasPriceWei": "110000000",
+      "to": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
+      "bscscan": "https://testnet.bscscan.com/tx/0x80aaa7b3164a1d0c9db00166b31af25799da52ba313aa7ec6c5ff990e31259ab"
+    },
+    {
+      "step": "cUSDCMock.wrap(deployer, 500 USDCMock) -> confidential cUSDC",
+      "hash": "0xf56beb250b3de505f0fbc1c6b2f4f032aa4b5392de8896e8fa310a9beeac67b6",
+      "status": "success",
+      "blockNumber": 150962154,
+      "gasUsed": 384561,
+      "gasPriceWei": "110000000",
+      "to": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "bscscan": "https://testnet.bscscan.com/tx/0xf56beb250b3de505f0fbc1c6b2f4f032aa4b5392de8896e8fa310a9beeac67b6"
+    },
+    {
+      "step": "WaterlineDeal.createDeal (deal #1, Zama relayer encrypted inputs: threshold, tier bps, 2 collaborator shares)",
+      "hash": "0xb94b3db082de83d6d2e77bc7bd3e2759196291763ff0e668830f932ea38dd396",
+      "status": "success",
+      "blockNumber": 150962260,
+      "gasUsed": 1776810,
+      "gasPriceWei": "110000000",
+      "to": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+      "bscscan": "https://testnet.bscscan.com/tx/0xb94b3db082de83d6d2e77bc7bd3e2759196291763ff0e668830f932ea38dd396"
+    },
+    {
+      "step": "cUSDCMock.setOperator(WaterlineDeal, +1 year)",
+      "hash": "0x5495235a11e315617e55c555ef8fcfb3ee6c594e148fb411d87fe74a9d0e7158",
+      "status": "success",
+      "blockNumber": 150962313,
+      "gasUsed": 51210,
+      "gasPriceWei": "110000000",
+      "to": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "bscscan": "https://testnet.bscscan.com/tx/0x5495235a11e315617e55c555ef8fcfb3ee6c594e148fb411d87fe74a9d0e7158"
+    },
+    {
+      "step": "WaterlineDeal.depositRevenue(1, enc 400 cUSDC) -> period 1",
+      "hash": "0x395e5c32bf8ddfe0f1e58bd9ece8ff71bdb26079068f96e4863118471a76e383",
+      "status": "success",
+      "blockNumber": 150962326,
+      "gasUsed": 741684,
+      "gasPriceWei": "110000000",
+      "to": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+      "bscscan": "https://testnet.bscscan.com/tx/0x395e5c32bf8ddfe0f1e58bd9ece8ff71bdb26079068f96e4863118471a76e383"
+    },
+    {
+      "step": "WaterlineDeal.computeWaterfallTier(1, 1)",
+      "hash": "0xcf79ceab693848ac02ddcb2163038a80ff37fb3ee88dd7ebad826fcfcc7755a2",
+      "status": "success",
+      "blockNumber": 150962339,
+      "gasUsed": 931776,
+      "gasPriceWei": "110000000",
+      "to": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+      "bscscan": "https://testnet.bscscan.com/tx/0xcf79ceab693848ac02ddcb2163038a80ff37fb3ee88dd7ebad826fcfcc7755a2"
+    },
+    {
+      "step": "WaterlineDeal.allocateCollaborators(1, 1)",
+      "hash": "0x58a4cead3000b6ba25d117e29f1703f5fd9bcd7df668e93992c586706b861ebd",
+      "status": "success",
+      "blockNumber": 150962353,
+      "gasUsed": 672108,
+      "gasPriceWei": "110000000",
+      "to": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+      "bscscan": "https://testnet.bscscan.com/tx/0x58a4cead3000b6ba25d117e29f1703f5fd9bcd7df668e93992c586706b861ebd"
+    },
+    {
+      "step": "WaterlineDeal.grantPeriodAuditor(1, 1, 0x...A0d2)",
+      "hash": "0xfbe71f0c36bd8edc31d0331a96219b29e08d6bd99766598d3e70ba153f0c23bc",
+      "status": "success",
+      "blockNumber": 150962369,
+      "gasUsed": 107283,
+      "gasPriceWei": "110000000",
+      "to": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+      "bscscan": "https://testnet.bscscan.com/tx/0xfbe71f0c36bd8edc31d0331a96219b29e08d6bd99766598d3e70ba153f0c23bc"
+    },
+    {
+      "step": "WaterlineDeal.publishRecoupmentStatus(1)",
+      "hash": "0x683a424c9e1172e07be838eca5119548d2e7da41e3d3399a6befde58a4e1a57b",
+      "status": "success",
+      "blockNumber": 150962374,
+      "gasUsed": 86061,
+      "gasPriceWei": "110000000",
+      "to": "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82",
+      "bscscan": "https://testnet.bscscan.com/tx/0x683a424c9e1172e07be838eca5119548d2e7da41e3d3399a6befde58a4e1a57b"
+    }
+  ],
+  "liveDeal": {
+    "dealId": 1,
+    "title": "Aurora Records - Album royalties waterfall",
+    "funder": "0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D",
+    "auditor": "0x000000000000000000000000000000000000a0D1",
+    "collaborators": [
+      "0x000000000000000000000000000000000000C0B1",
+      "0x000000000000000000000000000000000000C0b2"
+    ],
+    "periodScopedAuditor": "0x000000000000000000000000000000000000A0d2",
+    "periodCount": 1,
+    "period1": {
+      "tierComputed": true,
+      "distributed": true
+    },
+    "recoupmentPublished": true,
+    "handles": {
+      "recoupmentThreshold": "0x663293bc425844869db952d57062c7f0fbcd1d5b1f0000000000000000610500",
+      "cumulativeRevenue": "0x3f00d4c9f4f11f2a1dc8b01abb99f7694971c8a8b9ff00000000000000610500",
+      "termsValid": "0x16234c6cb21f4bc77f13534c5efa8c85ef120ec58aff00000000000000610000",
+      "period1.depositedAmount": "0x4328d617ddc6848af800d8ebd9cd31168adae75f84ff00000000000000610500",
+      "period1.tier1Portion": "0x19f407ed53e04f65ad660961163442093c562b677dff00000000000000610500",
+      "period1.tier2Portion": "0x4192829b4df2e8e7e7482b9719962a2055f58422edff00000000000000610500",
+      "period1.reconciled": "0x9b061de3452865c036530ef0c82407d7a827b05ccaff00000000000000610000"
+    }
+  },
+  "remainingDeployerBalance": "0.000126739150 tBNB"
 }

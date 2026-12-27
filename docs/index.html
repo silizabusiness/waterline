@@ -335,7 +335,50 @@
       <span class="pill" id="rpcPill"><span class="dot"></span>BSC Testnet RPC: checking...</span>
       <span class="pill" id="cusdcPill"><span class="dot"></span>cUSDCMock: checking...</span>
       <span class="pill" id="relayerPill"><span class="dot"></span>Zama Relayer: checking...</span>
-      <span class="pill warn" id="deployPill"><span class="dot"></span>WaterlineDeal: 13/13 Foundry FHEVM Verified (awaiting 0.0004 tBNB faucet)</span>
+      <span class="pill" id="deployPill"><span class="dot"></span>WaterlineDeal: checking live deployment...</span>
+    </div>
+
+
+    <div class="section-title">Live Onchain Deployment — BSC Testnet (chainId 97)</div>
+    <div class="card" id="liveDeployCard">
+      <h3 style="color:var(--green);">WaterlineDeal is LIVE ON BSC TESTNET</h3>
+      <p class="desc">
+        Contract:
+        <a id="liveContractLink" href="https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82" target="_blank" rel="noopener"><code>0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82</code></a>
+        &nbsp;•&nbsp; Deployment tx:
+        <a href="https://testnet.bscscan.com/tx/0x4efc368a69287b4d00bea4417a943d752058df3851c996a4073a3be69a316693" target="_blank" rel="noopener"><code>0x4efc368a...1693</code></a>
+        (block #150,962,080). Every value below is read live from the chain with <code>eth_call</code> / <code>eth_getCode</code> when this page loads.
+      </p>
+      <div class="grid-2">
+        <div>
+          <div class="kv"><span class="k">Runtime bytecode</span><span class="v" id="liveCode">reading...</span></div>
+          <div class="kv"><span class="k">token() — bound ERC-7984</span><span class="v" id="liveToken">reading...</span></div>
+          <div class="kv"><span class="k">dealCount()</span><span class="v" id="liveDealCount">reading...</span></div>
+          <div class="kv"><span class="k">Deal #1 title</span><span class="v" id="liveTitle">reading...</span></div>
+          <div class="kv"><span class="k">Deal #1 periods</span><span class="v" id="livePeriods">reading...</span></div>
+          <div class="kv"><span class="k">Period 1 tier computed / distributed</span><span class="v" id="livePeriodState">reading...</span></div>
+          <div class="kv"><span class="k">Recoupment milestone published</span><span class="v" id="liveMilestone">reading...</span></div>
+          <div class="kv"><span class="k">Period-1 scoped auditor 0x…A0d2</span><span class="v" id="liveAuditor">reading...</span></div>
+        </div>
+        <div>
+          <div class="kv"><span class="k">deal.recoupmentThreshold handle</span><span class="v" id="liveHThreshold" style="font-size:11px;word-break:break-all;">reading...</span></div>
+          <div class="kv"><span class="k">deal.cumulativeRevenue handle</span><span class="v" id="liveHCumulative" style="font-size:11px;word-break:break-all;">reading...</span></div>
+          <div class="kv"><span class="k">deal.termsValid handle (public)</span><span class="v" id="liveHTerms" style="font-size:11px;word-break:break-all;">reading...</span></div>
+          <div class="kv"><span class="k">period[1].depositedAmount handle</span><span class="v" id="liveHDeposit" style="font-size:11px;word-break:break-all;">reading...</span></div>
+          <div class="kv"><span class="k">period[1].tier1Portion handle</span><span class="v" id="liveHTier1" style="font-size:11px;word-break:break-all;">reading...</span></div>
+          <div class="kv"><span class="k">period[1].tier2Portion handle</span><span class="v" id="liveHTier2" style="font-size:11px;word-break:break-all;">reading...</span></div>
+          <div class="kv"><span class="k">period[1].reconciled handle (public)</span><span class="v" id="liveHRecon" style="font-size:11px;word-break:break-all;">reading...</span></div>
+        </div>
+      </div>
+      <p class="desc" style="margin-top:10px;">
+        Live seeding transactions:
+        <a href="https://testnet.bscscan.com/tx/0xb94b3db082de83d6d2e77bc7bd3e2759196291763ff0e668830f932ea38dd396" target="_blank" rel="noopener">createDeal</a> •
+        <a href="https://testnet.bscscan.com/tx/0x395e5c32bf8ddfe0f1e58bd9ece8ff71bdb26079068f96e4863118471a76e383" target="_blank" rel="noopener">depositRevenue</a> •
+        <a href="https://testnet.bscscan.com/tx/0xcf79ceab693848ac02ddcb2163038a80ff37fb3ee88dd7ebad826fcfcc7755a2" target="_blank" rel="noopener">computeWaterfallTier</a> •
+        <a href="https://testnet.bscscan.com/tx/0x58a4cead3000b6ba25d117e29f1703f5fd9bcd7df668e93992c586706b861ebd" target="_blank" rel="noopener">allocateCollaborators</a> •
+        <a href="https://testnet.bscscan.com/tx/0xfbe71f0c36bd8edc31d0331a96219b29e08d6bd99766598d3e70ba153f0c23bc" target="_blank" rel="noopener">grantPeriodAuditor</a> •
+        <a href="https://testnet.bscscan.com/tx/0x683a424c9e1172e07be838eca5119548d2e7da41e3d3399a6befde58a4e1a57b" target="_blank" rel="noopener">publishRecoupmentStatus</a>
+      </p>
     </div>
 
     <div class="section-title">1. Switch Role (Zero-Friction 1-Click ACL Inspection)</div>
@@ -763,9 +806,74 @@
       }
     }
 
+    // Live WaterlineDeal deployment reads (real eth_call / eth_getCode on BSC Testnet)
+    const WATERLINE_ADDR = "0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82";
+    async function rpcCall(method, params) {
+      const r = await fetch(RPC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const j = await r.json();
+      if (j.error) throw new Error(j.error.message);
+      return j.result;
+    }
+    const ethCall = (data) => rpcCall("eth_call", [{ to: WATERLINE_ADDR, data }, "latest"]);
+    const word = (hex, i) => hex.slice(2 + 64 * i, 2 + 64 * (i + 1));
+    const u = (hex, i) => BigInt("0x" + word(hex, i));
+    const b32 = (hex, i) => "0x" + word(hex, i);
+    const yn = (v) => v ? "yes" : "no";
+    function decodeString(hex) {
+      const off = Number(u(hex, 0));
+      const len = Number(BigInt("0x" + hex.slice(2 + off * 2, 2 + off * 2 + 64)));
+      const bytes = hex.slice(2 + off * 2 + 64, 2 + off * 2 + 64 + len * 2);
+      const arr = new Uint8Array(len);
+      for (let i = 0; i < len; i++) arr[i] = parseInt(bytes.slice(i * 2, i * 2 + 2), 16);
+      return new TextDecoder().decode(arr);
+    }
+    const setV = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    async function probeLiveDeployment() {
+      const pill = document.getElementById("deployPill");
+      try {
+        const code = await rpcCall("eth_getCode", [WATERLINE_ADDR, "latest"]);
+        const codeBytes = (code.length - 2) / 2;
+        const a1 = "0".repeat(63) + "1";
+        const [token, dealCount, meta, pm, ms, dh, ph, aud] = await Promise.all([
+          ethCall("0xfc0c546a"),
+          ethCall("0xeadb3c9c"),
+          ethCall("0x79472be7" + a1),
+          ethCall("0xb109bff6" + a1 + a1),
+          ethCall("0xb7526c72" + a1),
+          ethCall("0x77e66e95" + a1),
+          ethCall("0xb3295f88" + a1 + a1),
+          ethCall("0xed377d88" + a1 + a1 + "0".repeat(24) + "000000000000000000000000000000000000a0d2")
+        ]);
+        const tokenAddr = "0x" + word(token, 0).slice(24);
+        setV("liveCode", codeBytes.toLocaleString() + " bytes onchain");
+        setV("liveToken", tokenAddr.toLowerCase() === CUSDC_ADDR.toLowerCase() ? "cUSDCMock " + tokenAddr.slice(0, 8) + "..." + tokenAddr.slice(-4) : tokenAddr);
+        setV("liveDealCount", u(dealCount, 0).toString());
+        setV("liveTitle", decodeString(meta));
+        setV("livePeriods", u(meta, 5).toString());
+        setV("livePeriodState", yn(u(pm, 2) === 1n) + " / " + yn(u(pm, 3) === 1n));
+        setV("liveMilestone", yn(u(ms, 0) === 1n));
+        setV("liveAuditor", u(aud, 0) === 1n ? "granted (period 1 only)" : "not granted");
+        setV("liveHThreshold", b32(dh, 0));
+        setV("liveHCumulative", b32(dh, 3));
+        setV("liveHTerms", b32(dh, 5));
+        setV("liveHDeposit", b32(ph, 0));
+        setV("liveHTier1", b32(ph, 1));
+        setV("liveHTier2", b32(ph, 2));
+        setV("liveHRecon", b32(ph, 3));
+        if (codeBytes > 0) {
+          pill.className = "pill ok";
+          pill.innerHTML = `<span class="dot"></span>WaterlineDeal: LIVE ON BSC TESTNET (${WATERLINE_ADDR.slice(0, 8)}...${WATERLINE_ADDR.slice(-4)}, ${codeBytes.toLocaleString()} bytes)`;
+        }
+      } catch (e) {
+        pill.className = "pill warn";
+        pill.innerHTML = `<span class="dot"></span>WaterlineDeal: LIVE ON BSC TESTNET (0x459B...4F82) — live read unavailable`;
+      }
+    }
+
     renderAll();
     renderSimulator();
     probeLiveNetwork();
+    probeLiveDeployment();
   </script>
 </body>
 </html>

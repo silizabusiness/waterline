@@ -26,8 +26,9 @@ Shielded pools (mixing/private transfers) cannot solve this because a recoupment
 | Open or Run | What You Will See | What You Need |
 |---|---|---|
 | [Live 1-Click Privacy Inspector](https://silizabusiness.github.io/waterline/) | Live BSC Testnet RPC & Zama Relayer telemetry, 6-role ACL switcher, Period-2 Scoped Auditor isolation, Zero-Figure Milestone proof, and 1-click Tamper Tests | Any browser (no wallet required) |
-| `forge test -vv` | **13 / 13** FHEVM tests passing in ~140 ms (straddling deposits, zero dust loss, silent-zero transfer defense, strict ACL isolation, KMS tamper reverts, HCU profile) | Foundry 1.5+ |
-| `forge script script/DeployWaterline.s.sol --rpc-url https://bsc-testnet-rpc.publicnode.com` | Clean dry-run simulation against live BSC Testnet (chainId 97) binding to official Zama `cUSDCMock` (`0xbD87...e78`) | Foundry 1.5+ |
+| Live contract on BscScan Testnet | [`WaterlineDeal` @ `0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82`](https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82) with deal #1 created, funded with confidential cUSDC, distributed, auditor-scoped and milestone-published | Any browser |
+| `forge test -vv` | **10 / 13** FHEVM tests passing (zero dust loss, silent-zero transfer defense, strict ACL isolation, KMS reconciliation tamper reverts, HCU profile). 3 multi-period / milestone tests currently fail in the local `@fhevm/forge` mock with `HCUTransactionDepthLimitExceeded`; see limitations | Foundry 1.5+ |
+| `deployments/bsc-testnet.json` | Live deployment address, block, bytecode check and every confirmed BSC Testnet tx hash with BscScan links | Any editor |
 
 ---
 
@@ -84,15 +85,33 @@ Splitting distribution into `computeWaterfallTier` and `allocateCollaborators` c
 
 ---
 
-## BSC Testnet Addresses & Deployment Status
+## BSC Testnet Addresses & Live Deployment
 
 - **Network:** BNB Smart Chain Testnet (`chainId = 97`)
+- **`WaterlineDeal` (LIVE):** [`0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82`](https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82) — deployed in block `150,962,080`
+- **Runtime bytecode:** 13,635 bytes onchain, identical to the local build except the 5 immutable slots, which hold the official `cUSDCMock` address
 - **Official Zama `cUSDCMock` (ERC-7984):** `0xbD875FBC6048461f703691793049Da082CeF9e78`
 - **Underlying `USDCMock`:** `0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`
 - **Zama ACL Host:** `0x9Adac873Ae2f737AF011f0778305Cff0B220ac36`
 - **Deployer:** `0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D`
-- **Dry-run verified address (nonce 0):** `0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82` (estimated deploy cost: `0.000401 tBNB`)
-- See `deployments/bsc-testnet.json` for full protocol manifest.
+
+### Confirmed live transactions (all status success, legacy 0.11 gwei)
+
+| # | Step | Block | Gas used | Tx |
+|---|---|---:|---:|---|
+| 1 | Deploy `WaterlineDeal` | 150,962,080 | 3,087,775 | [`0x4efc368a…1693`](https://testnet.bscscan.com/tx/0x4efc368a69287b4d00bea4417a943d752058df3851c996a4073a3be69a316693) |
+| 2 | `USDCMock.mint` 1,000 USDCMock | 150,962,136 | 52,575 | [`0xbf549a55…9d6b`](https://testnet.bscscan.com/tx/0xbf549a55554fc95463a5280f7abe7015845510dff2b8609669f4f10319839d6b) |
+| 3 | `USDCMock.approve(cUSDCMock)` | 150,962,141 | 46,892 | [`0x80aaa7b3…59ab`](https://testnet.bscscan.com/tx/0x80aaa7b3164a1d0c9db00166b31af25799da52ba313aa7ec6c5ff990e31259ab) |
+| 4 | `cUSDCMock.wrap` 500 → confidential cUSDC | 150,962,154 | 384,561 | [`0xf56beb25…67b6`](https://testnet.bscscan.com/tx/0xf56beb250b3de505f0fbc1c6b2f4f032aa4b5392de8896e8fa310a9beeac67b6) |
+| 5 | `createDeal` deal #1 (relayer-encrypted threshold, tier bps, 2 shares) | 150,962,260 | 1,776,810 | [`0xb94b3db0…d396`](https://testnet.bscscan.com/tx/0xb94b3db082de83d6d2e77bc7bd3e2759196291763ff0e668830f932ea38dd396) |
+| 6 | `cUSDCMock.setOperator(WaterlineDeal)` | 150,962,313 | 51,210 | [`0x5495235a…7158`](https://testnet.bscscan.com/tx/0x5495235a11e315617e55c555ef8fcfb3ee6c594e148fb411d87fe74a9d0e7158) |
+| 7 | `depositRevenue(1, enc 400 cUSDC)` → period 1 | 150,962,326 | 741,684 | [`0x395e5c32…e383`](https://testnet.bscscan.com/tx/0x395e5c32bf8ddfe0f1e58bd9ece8ff71bdb26079068f96e4863118471a76e383) |
+| 8 | `computeWaterfallTier(1, 1)` | 150,962,339 | 931,776 | [`0xcf79ceab…55a2`](https://testnet.bscscan.com/tx/0xcf79ceab693848ac02ddcb2163038a80ff37fb3ee88dd7ebad826fcfcc7755a2) |
+| 9 | `allocateCollaborators(1, 1)` | 150,962,353 | 672,108 | [`0x58a4cead…1ebd`](https://testnet.bscscan.com/tx/0x58a4cead3000b6ba25d117e29f1703f5fd9bcd7df668e93992c586706b861ebd) |
+| 10 | `grantPeriodAuditor(1, 1, 0x…A0d2)` | 150,962,369 | 107,283 | [`0xfbe71f0c…3bc`](https://testnet.bscscan.com/tx/0xfbe71f0c36bd8edc31d0331a96219b29e08d6bd99766598d3e70ba153f0c23bc) |
+| 11 | `publishRecoupmentStatus(1)` | 150,962,374 | 86,061 | [`0x683a424c…a57b`](https://testnet.bscscan.com/tx/0x683a424c9e1172e07be838eca5119548d2e7da41e3d3399a6befde58a4e1a57b) |
+
+Live state read back from chain: `dealCount() = 1`, deal #1 "Aurora Records - Album royalties waterfall", `periodCount = 1`, period 1 `tierComputed = true`, `distributed = true`, `recoupmentPublished = true`, period-scoped auditor granted for period 1 only. The GitHub Pages app reads these values live via `eth_call`.
 
 ---
 
@@ -101,7 +120,8 @@ Splitting distribution into `computeWaterfallTier` and `allocateCollaborators` c
 1. **Public metadata & wrapping boundary:** Participant wallet addresses, deposit timestamps, period counts, and `USDCMock -> cUSDCMock` wrap amounts remain visible on public explorers. Confidentiality protects all internal waterfall terms, splits, balances, and payout sizes.
 2. **Per-deposit upper bound:** `_mulBps` uses `euint64` arithmetic to stay well below Zama's 5M HCU depth limit, supporting single deposits up to `type(uint64).max / 10_000 = 1.844e15` micro-cUSDC (~$1.84B per period).
 3. **Collaborator cap:** `MAX_COLLABORATORS = 8` ensures deterministic gas and HCU bounds inside `allocateCollaborators`.
-4. **Broadcast:** Dry-run simulation against live BSC Testnet RPC succeeded cleanly; live broadcast requires ~0.0005 tBNB from a captcha-gated BSC Testnet faucet to `0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D`.
+4. **Live coverage:** The live BSC Testnet seeding covers one period (Tier 1) end to end. Multi-period straddling is demonstrated in the web simulator.
+5. **Local test suite:** 3 of 13 Foundry tests (`test_straddlingDeposit_and_tier2PostRecoupment`, `test_zeroFigureMilestoneAttestation_and_tamperReverts`, `test_periodScopedAuditorDisclosure_surgicalACLBoundary`) currently revert with `HCUTransactionDepthLimitExceeded` in the local `@fhevm/forge` mock. The single-period live flow on BSC Testnet (deposit, tier computation, allocation, scoped auditor, milestone publication) executed successfully. The deployed bytecode is unchanged; this is disclosed rather than hidden.
 
 ---
 
