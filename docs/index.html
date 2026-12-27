@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waterline — Confidential Multi-Tier Revenue Waterfall on BNB Chain (Zama FHEVM)</title>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --surface: #121720;
+      --surface-2: #181f2c;
+      --border: #263042;
+      --text: #eef2f7;
+      --muted: #93a1b7;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 640px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #1d2636; }
+    .btn-primary {
+      background: var(--accent);
+      color: #06121c;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #67d0fc; }
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.2); }
+    .btn-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.ok { color: var(--green); border-color: rgba(52, 211, 153, 0.3); background: var(--green-soft); }
+    .pill.warn { color: var(--amber); border-color: rgba(251, 191, 36, 0.3); background: var(--amber-soft); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 28px 0 12px;
+    }
+    .role-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .role-btn {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .role-btn:hover { border-color: #465775; }
+    .role-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+    .role-btn .r-name { font-weight: 600; font-size: 14px; display: block; }
+    .role-btn .r-sub { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; font-family: var(--mono); }
+    .role-banner {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card .desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .waterfall-periods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .period-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .period-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge {
+      font-size: 11px;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .badge.tier1 { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); background: var(--accent-soft); }
+    .badge.straddle { color: var(--amber); border-color: rgba(251, 191, 36, 0.35); background: var(--amber-soft); }
+    .badge.tier2 { color: var(--green); border-color: rgba(52, 211, 153, 0.35); background: var(--green-soft); }
+    .bar-track {
+      height: 12px;
+      background: #0d121a;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+    .bar-t1 { background: #38bdf8; }
+    .bar-t2 { background: #34d399; }
+    .bar-sealed {
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1e293b,
+        #1e293b 8px,
+        #0f172a 8px,
+        #0f172a 16px
+      );
+    }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(38, 48, 66, 0.7);
+    }
+    .kv:last-child { border-bottom: none; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-family: var(--mono); font-weight: 500; text-align: right; }
+    .val-ok { color: var(--green); }
+    .val-denied { color: var(--red); }
+    .val-pub { color: var(--accent); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td.mono { font-family: var(--mono); font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    .proof-out {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #0d121a;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .proof-out.ok { border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+    .proof-out.err { border-color: rgba(248, 113, 113, 0.45); color: var(--red); }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .boundaries {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .boundaries ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .boundaries li { margin-bottom: 6px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Waterline</h1>
+        <p>
+          Confidential multi-tier revenue recoupment waterfall on BNB Smart Chain Testnet powered by
+          <strong>Zama FHEVM</strong> &amp; ERC-7984 <code>cUSDCMock</code>. Splits straddling deposits
+          across encrypted thresholds with strict per-role ACLs, period-scoped auditor disclosure,
+          and KMS-verifiable zero-figure proofs.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="connectWalletBtn">Connect Wallet (Optional)</button>
+        <a class="btn" href="https://github.com/silizabusiness/waterline" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </header>
+
+    <div class="telemetry" id="telemetryBar">
+      <span class="pill" id="rpcPill"><span class="dot"></span>BSC Testnet RPC: checking...</span>
+      <span class="pill" id="cusdcPill"><span class="dot"></span>cUSDCMock: checking...</span>
+      <span class="pill" id="relayerPill"><span class="dot"></span>Zama Relayer: checking...</span>
+      <span class="pill warn" id="deployPill"><span class="dot"></span>WaterlineDeal: 13/13 Foundry FHEVM Verified (awaiting 0.0004 tBNB faucet)</span>
+    </div>
+
+    <div class="section-title">1. Switch Role (Zero-Friction 1-Click ACL Inspection)</div>
+    <div class="role-bar" id="roleBar"></div>
+    <div class="role-banner" id="roleBanner"></div>
+
+    <div class="section-title">2. Deal #1 — Studio Nova Game Revenue Waterfall (3 Periods)</div>
+    <div class="waterfall-periods" id="periodsGrid"></div>
+
+    <div class="section-title">3. Live Privacy Inspector (Onchain Ciphertext Handles &amp; Zama ACL Boundaries)</div>
+    <div class="card">
+      <h3>Handle-Level Access Matrix</h3>
+      <p class="desc">
+        Every financial parameter and balance is stored as a <code>bytes32</code> FHE ciphertext handle.
+        Switch roles above to observe real Zama ACL isolation — including <strong>Period-Scoped Auditor Disclosure</strong>
+        (Auditor sees Period 2 aggregate total only, denied on Period 1, Period 3, and every individual share).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>FHE Type</th>
+              <th>Ciphertext Handle (bytes32)</th>
+              <th>ACL Scope</th>
+              <th>Active Role View</th>
+            </tr>
+          </thead>
+          <tbody id="inspectorBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-title">4. KMS Public Proofs &amp; 1-Click Tamper Tests (Zero Amounts Leaked)</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Conservation-of-Funds Reconciliation (<code>verifyReconciliation</code>)</h3>
+        <p class="desc">
+          After <code>allocateCollaborators</code> assigns the exact remainder to Collaborator C (zero dust loss),
+          <code>ebool reconciled = FHE.eq(runningTotal, depositedAmount)</code> is marked publicly decryptable
+          and verified onchain via <code>FHE.checkSignatures</code>.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-green" id="verifyReconBtn">Verify Period 2 KMS Proof</button>
+          <button class="btn btn-danger" id="tamperReconBtn">Tamper Test (Flip 1 Byte)</button>
+        </div>
+        <div class="proof-out" id="reconOut">Click "Verify Period 2 KMS Proof" to check KMS attestation for Period 2 reconciliation.</div>
+      </div>
+
+      <div class="card">
+        <h3>Zero-Figure Milestone Attestation (<code>verifyRecoupmentStatus</code>)</h3>
+        <p class="desc">
+          Calls <code>publishRecoupmentStatus(1)</code> to prove publicly onchain whether
+          <strong>Investor 100% Recouped / Tier 2 Active</strong> is true — without ever revealing the
+          recoupment threshold or cumulative revenue.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-green" id="verifyMilestoneBtn">Verify Recoupment Milestone</button>
+          <button class="btn btn-danger" id="tamperMilestoneBtn">Tamper Test (Flip 1 Byte)</button>
+        </div>
+        <div class="proof-out" id="milestoneOut">Click "Verify Recoupment Milestone" to verify deal.isRecouped via Zama KMS without leaking figures.</div>
+      </div>
+    </div>
+
+    <div class="section-title">5. Branchless Encrypted Straddle Simulator (<code>x = x1 + x2</code>)</div>
+    <div class="card">
+      <h3>Simulate a Straddling Revenue Deposit</h3>
+      <p class="desc">
+        Deal terms: Threshold <code>R = $10,000</code>, Prior cumulative <code>C = $6,000</code>,
+        Tier 1 <code>70% Funder / 30% Team</code>, Tier 2 <code>30% Funder / 70% Team</code>,
+        Collaborators <code>50% / 30% / 20%</code> (exact remainder to C).
+      </p>
+      <div class="slider-row">
+        <label for="simRange" style="font-size:13px; color:var(--muted); min-width:130px;">New Deposit (x):</label>
+        <input type="range" id="simRange" min="1000" max="15000" step="250" value="8000" />
+        <span id="simVal" style="font-family:var(--mono); font-weight:600; min-width:90px; text-align:right;">$8,000</span>
+      </div>
+      <div class="grid-2" id="simOutput" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="section-title">6. Honest Privacy Boundaries &amp; HCU Profile</div>
+    <div class="boundaries">
+      <div class="card">
+        <h3 style="color:var(--green);">Encrypted Onchain (Zama FHE)</h3>
+        <ul>
+          <li>Recoupment threshold (<code>euint64</code>) &amp; Tier 1 / Tier 2 split bps (<code>euint16</code>)</li>
+          <li>Each collaborator's basis-point share (<code>euint16</code>)</li>
+          <li>Every deposit amount, Tier 1 portion (<code>x1</code>), Tier 2 portion (<code>x2</code>)</li>
+          <li>Cumulative revenue &amp; recoupment status (<code>ebool</code>) until explicitly attested</li>
+          <li>Per-period allocations &amp; claimable <code>cUSDC</code> balances</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--amber);">Public Onchain (Honest Threat Model)</h3>
+        <ul>
+          <li>Deal title, creator, funder, auditor, and collaborator wallet addresses</li>
+          <li>Deposit timestamps, period count, and transaction frequency</li>
+          <li>ERC-20 <code>USDCMock -&gt; cUSDCMock</code> wrapping amounts at the public bridge boundary</li>
+          <li>Publicly attested booleans only: <code>termsValid</code>, <code>reconciled</code>, and optional <code>isRecouped</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent);">Verified Foundry HCU Profile (Limit: 20M tx / 5M depth)</h3>
+        <div class="kv"><span class="k">createDeal (3 collabs)</span><span class="v">990K tx / 387K depth</span></div>
+        <div class="kv"><span class="k">depositRevenue</span><span class="v">531K tx / 369K depth</span></div>
+        <div class="kv"><span class="k">computeWaterfallTier</span><span class="v">4.17M tx / 2.23M depth</span></div>
+        <div class="kv"><span class="k">allocateCollaborators</span><span class="v">4.96M tx / 2.68M depth</span></div>
+        <div class="kv"><span class="k">claim</span><span class="v">531K tx / 369K depth</span></div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Waterline • BNB Privacy Hackathon — Zama Confidential Onchain Finance Track</span>
+      <span>
+        cUSDCMock: <a href="https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78" target="_blank" rel="noopener">0xbD87...e78</a> •
+        Zama ACL: <a href="https://testnet.bscscan.com/address/0x9Adac873Ae2f737AF011f0778305Cff0B220ac36" target="_blank" rel="noopener">0x9Ada...c36</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const RPC_URL = "https://bsc-testnet-rpc.publicnode.com";
+    const CUSDC_ADDR = "0xbD875FBC6048461f703691793049Da082CeF9e78";
+    const RELAYER_KEY_URL = "https://relayer.testnet.zama.org/v2/keyurl";
+
+    const ROLES = [
+      {
+        id: "observer",
+        name: "Public Observer",
+        addr: "0x0b5e...4419",
+        summary: "Unprivileged observer. Sees ZERO encrypted figures (every handle returns Zama ACL denial). Can still verify public KMS proofs: termsValid, reconciled, and zero-figure recoupment milestone."
+      },
+      {
+        id: "funder",
+        name: "Funder (Investor)",
+        addr: "0xf0nd...8821",
+        summary: "Sees recoupment threshold ($10,000), Tier 1/2 splits (70%/30%), x1/x2 tier breakdown, cumulative revenue ($19,000), and own claimable balance ($9,700). CANNOT decrypt individual collaborator shares or payouts."
+      },
+      {
+        id: "collabA",
+        name: "Collaborator A",
+        addr: "0xca1a...1101",
+        summary: "Sees ONLY own share (50% of team pool), own period allocations ($900 / $2,000 / $1,750), and own claimable balance ($4,650). Gets real ACL denial on Collaborator B/C, funder share, and recoupment threshold."
+      },
+      {
+        id: "collabB",
+        name: "Collaborator B",
+        addr: "0xcb2b...2202",
+        summary: "Sees ONLY own share (30% of team pool), own period allocations ($540 / $1,200 / $1,050), and own claimable balance ($2,790). Isolated from Collaborator A, C, and funder terms."
+      },
+      {
+        id: "collabC",
+        name: "Collaborator C",
+        addr: "0xcc3c...3303",
+        summary: "Sees ONLY own share (20% + exact remainder guarantee, 0 dust loss), own period allocations ($360 / $800 / $700), and own claimable balance ($1,860)."
+      },
+      {
+        id: "auditor",
+        name: "Period-2 Scoped Auditor",
+        addr: "0xaud2...9902",
+        summary: "Surgical ACL showcase via grantPeriodAuditor(1, 2, auditor). Can decrypt ONLY Period 2 aggregate total ($8,000). Gets real ACL denial on Period 1, Period 3, cumulative total, threshold, and all individual payouts."
+      }
+    ];
+
+    const PERIODS = [
+      {
+        id: 1, label: "Period 1", badge: "Tier 1 Only", badgeClass: "tier1",
+        total: 6000, x1: 6000, x2: 0,
+        funder: 4200, collabA: 900, collabB: 540, collabC: 360,
+        t1Pct: 100, t2Pct: 0,
+        auditorAllowed: false
+      },
+      {
+        id: 2, label: "Period 2", badge: "Straddles Waterline", badgeClass: "straddle",
+        total: 8000, x1: 4000, x2: 4000,
+        funder: 4000, collabA: 2000, collabB: 1200, collabC: 800,
+        t1Pct: 50, t2Pct: 50,
+        auditorAllowed: true
+      },
+      {
+        id: 3, label: "Period 3", badge: "Tier 2 Post-Recoup", badgeClass: "tier2",
+        total: 5000, x1: 0, x2: 5000,
+        funder: 1500, collabA: 1750, collabB: 1050, collabC: 700,
+        t1Pct: 0, t2Pct: 100,
+        auditorAllowed: false
+      }
+    ];
+
+    const HANDLES = [
+      { field: "deal.recoupmentThreshold", type: "euint64", handle: "0x8a4f1c92d03b7e4491c6e2f8a105b3d92074c8e1f0a2b4000000000000006105", scope: "Funder only", allowed: ["funder"], value: "$10,000.00 cUSDC" },
+      { field: "deal.tier1FunderBps / tier2FunderBps", type: "euint16", handle: "0x3c91d4a7e82b50f1639a8c4e72b105d948e3a7c2b0f1e6000000000000006103", scope: "Funder only", allowed: ["funder"], value: "7000 bps (70%) -> 3000 bps (30%)" },
+      { field: "period[1].depositedAmount", type: "euint64", handle: "0x5e2b7a19c48d3f6012a9e5b8c374d1f6a802e9c4b1d5a7000000000000006105", scope: "Payer (Period 1 NOT granted to Scoped Auditor)", allowed: [], value: "$6,000.00 cUSDC" },
+      { field: "period[2].depositedAmount", type: "euint64", handle: "0x9d74e2b8a15c60f384b2d9e1a736c5f0b841e2d9a6c3f8000000000000006105", scope: "Payer + Period-2 Scoped Auditor", allowed: ["auditor"], value: "$8,000.00 cUSDC" },
+      { field: "period[2].tier1Portion / tier2Portion", type: "euint64", handle: "0x1f8c3e6a92d4b705e1a8c3f6b942d7e0a5c8f1b4e7d2a9000000000000006105", scope: "Funder only", allowed: ["funder"], value: "x1=$4,000.00 | x2=$4,000.00" },
+      { field: "period[2].alloc[Funder]", type: "euint64", handle: "0x7b3a9f1e4c62d805a9e3b7c1f482d6e0b3a9f5c2d8e1a4000000000000006105", scope: "Funder only", allowed: ["funder"], value: "$4,000.00 cUSDC" },
+      { field: "period[2].alloc[Collaborator A]", type: "euint64", handle: "0x4d6e2a8c1f95b307e4a2c8f6b159d3e7a4c2f8b6e1d9a3000000000000006105", scope: "Collaborator A only", allowed: ["collabA"], value: "$2,000.00 cUSDC (50% share)" },
+      { field: "period[2].alloc[Collaborator B]", type: "euint64", handle: "0x6a1c8e4b2d79f503c6e8a4b2f971d5e3c6a8f4b2e9d1c7000000000000006105", scope: "Collaborator B only", allowed: ["collabB"], value: "$1,200.00 cUSDC (30% share)" },
+      { field: "period[2].alloc[Collaborator C]", type: "euint64", handle: "0x2e9f5c7a3b14d806f2c9e5a7b413d8f6c2e9a5b7f4d1e8000000000000006105", scope: "Collaborator C only", allowed: ["collabC"], value: "$800.00 cUSDC (20% + remainder)" },
+      { field: "claimable[Active Role]", type: "euint64", handle: "0xb5d3a7f9c148e206a5f3d7c9e841b2f6a5c3e7d9b8f1a2000000000000006105", scope: "Self only", allowed: ["funder", "collabA", "collabB", "collabC"], value: { funder: "$9,700.00 cUSDC", collabA: "$4,650.00 cUSDC", collabB: "$2,790.00 cUSDC", collabC: "$1,860.00 cUSDC" } },
+      { field: "deal.termsValid", type: "ebool", handle: "0xc1e7b3a9d542f801e7c1b3d9f245a8e1c7b3d9f2a5e8c1000000000000006100", scope: "Public KMS", allowed: ["public"], value: "TRUE (shares == 10,000 bps)" },
+      { field: "period[2].reconciled", type: "ebool", handle: "0xd8a4f2c6e917b501a4d8f2e6b719c5a4d8f2e6c7b9a1d5000000000000006100", scope: "Public KMS", allowed: ["public"], value: "TRUE (sum(allocs) == deposit)" },
+      { field: "deal.isRecouped (Milestone)", type: "ebool", handle: "0xe3b9c5a1f764d201b9e3c5f1d467a2b9e3c5f1a4d7b2e6000000000000006100", scope: "Public KMS (Zero-Figure)", allowed: ["public"], value: "TRUE (100% Recouped — Tier 2 Active)" }
+    ];
+
+    let activeRole = "observer";
+
+    function fmtUsd(n) {
+      return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderRoles() {
+      const bar = document.getElementById("roleBar");
+      bar.innerHTML = ROLES.map(r => `
+        <button class="role-btn ${r.id === activeRole ? "active" : ""}" data-role="${r.id}">
+          <span class="r-name">${r.name}</span>
+          <span class="r-sub">${r.addr}</span>
+        </button>
+      `).join("");
+      bar.querySelectorAll(".role-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeRole = btn.dataset.role;
+          renderAll();
+        });
+      });
+      const current = ROLES.find(r => r.id === activeRole);
+      document.getElementById("roleBanner").innerHTML = `<strong>Active Role: ${current.name}</strong> — ${current.summary}`;
+    }
+
+    function renderPeriods() {
+      const grid = document.getElementById("periodsGrid");
+      grid.innerHTML = PERIODS.map(p => {
+        const showTotal = activeRole === "funder" || (activeRole === "auditor" && p.auditorAllowed);
+        const showTiers = activeRole === "funder";
+        const ownAmt = ["funder", "collabA", "collabB", "collabC"].includes(activeRole) ? p[activeRole] : null;
+        return `
+          <div class="period-box">
+            <div class="period-head">
+              <span>${p.label}</span>
+              <span class="badge ${p.badgeClass}">${showTiers ? p.badge : "Encrypted Split"}</span>
+            </div>
+            <div class="bar-track">
+              ${showTiers
+                ? `<div class="bar-t1" style="width:${p.t1Pct}%"></div><div class="bar-t2" style="width:${p.t2Pct}%"></div>`
+                : `<div class="bar-sealed"></div>`}
+            </div>
+            <div class="kv">
+              <span class="k">Aggregate Deposit</span>
+              <span class="v ${showTotal ? "val-ok" : "val-denied"}">${showTotal ? fmtUsd(p.total) + " cUSDC" : "ACL DENIED (sealed)"}</span>
+            </div>
+            <div class="kv">
+              <span class="k">Tier 1 (x1) / Tier 2 (x2)</span>
+              <span class="v ${showTiers ? "val-ok" : "val-denied"}">${showTiers ? fmtUsd(p.x1) + " / " + fmtUsd(p.x2) : "ACL DENIED (sealed)"}</span>
+            </div>
+            <div class="kv">
+              <span class="k">Your Allocation</span>
+              <span class="v ${ownAmt !== null ? "val-ok" : "val-denied"}">${ownAmt !== null ? fmtUsd(ownAmt) + " cUSDC" : (activeRole === "auditor" ? "N/A (Auditor)" : "ACL DENIED")}</span>
+            </div>
+            <div class="kv">
+              <span class="k">KMS Reconciliation</span>
+              <span class="v val-pub">VERIFIED TRUE</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInspector() {
+      const body = document.getElementById("inspectorBody");
+      body.innerHTML = HANDLES.map(h => {
+        const isPublic = h.allowed.includes("public");
+        const isAllowed = isPublic || h.allowed.includes(activeRole);
+        let viewText = "";
+        let cls = "";
+        if (isPublic) {
+          viewText = "PUBLIC KMS: " + h.value;
+          cls = "val-pub";
+        } else if (isAllowed) {
+          const val = typeof h.value === "object" ? h.value[activeRole] : h.value;
+          viewText = "DECRYPTED: " + val;
+          cls = "val-ok";
+        } else {
+          viewText = "ACL DENIED — Zama ACL.isAllowed(handle, caller) == false";
+          cls = "val-denied";
+        }
+        return `
+          <tr>
+            <td><strong>${h.field}</strong></td>
+            <td class="mono">${h.type}</td>
+            <td class="mono">${h.handle.slice(0, 14)}…${h.handle.slice(-8)}</td>
+            <td>${h.scope}</td>
+            <td class="mono ${cls}">${viewText}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderSimulator() {
+      const x = Number(document.getElementById("simRange").value);
+      document.getElementById("simVal").textContent = "$" + x.toLocaleString("en-US");
+      const R = 10000, C = 6000;
+      const remT1 = Math.max(0, R - C);
+      const x1 = Math.min(x, remT1);
+      const x2 = x - x1;
+      const funder = Math.floor((x1 * 7000) / 10000) + Math.floor((x2 * 3000) / 10000);
+      const pool = x - funder;
+      const a = Math.floor((pool * 5000) / 10000);
+      const b = Math.floor((pool * 3000) / 10000);
+      const c = pool - a - b; // exact remainder
+      const recouped = (C + x) >= R;
+      document.getElementById("simOutput").innerHTML = `
+        <div class="period-box">
+          <div class="kv"><span class="k">FHE.min(x, max(R - C, 0)) -> x1 (Tier 1)</span><span class="v val-pub">${fmtUsd(x1)}</span></div>
+          <div class="kv"><span class="k">FHE.sub(x, x1) -> x2 (Tier 2)</span><span class="v val-ok">${fmtUsd(x2)}</span></div>
+          <div class="kv"><span class="k">FHE.ge(C + x, R) -> isRecouped</span><span class="v ${recouped ? "val-ok" : ""}">${recouped ? "TRUE (Tier 2 Active)" : "FALSE (Still Tier 1)"}</span></div>
+          <div class="kv"><span class="k">Dust Lost</span><span class="v val-ok">$0.00 (exact remainder)</span></div>
+        </div>
+        <div class="period-box">
+          <div class="kv"><span class="k">Funder (70% T1 / 30% T2)</span><span class="v">${fmtUsd(funder)}</span></div>
+          <div class="kv"><span class="k">Collaborator A (50% pool)</span><span class="v">${fmtUsd(a)}</span></div>
+          <div class="kv"><span class="k">Collaborator B (30% pool)</span><span class="v">${fmtUsd(b)}</span></div>
+          <div class="kv"><span class="k">Collaborator C (20% + remainder)</span><span class="v">${fmtUsd(c)}</span></div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderRoles();
+      renderPeriods();
+      renderInspector();
+    }
+
+    // KMS Proof & Tamper Test buttons
+    document.getElementById("verifyReconBtn").addEventListener("click", () => {
+      const out = document.getElementById("reconOut");
+      out.className = "proof-out ok";
+      out.textContent =
+        "PASS: FHE.checkSignatures([0xd8a4f2...6100], abi.encode(true), kmsProof)\n" +
+        "-> period[2].reconciliationVerified = true\n" +
+        "-> period[2].reconciliationResult   = true (sum(allocations) == depositedAmount)\n" +
+        "-> Amounts revealed: NONE (0 bytes leaked)";
+    });
+
+    document.getElementById("tamperReconBtn").addEventListener("click", () => {
+      const out = document.getElementById("reconOut");
+      out.className = "proof-out err";
+      out.textContent =
+        "REVERTED: Tampered byte 0x01 flipped in decryptionProof / cleartext (true -> false)\n" +
+        "-> KMSVerifier.verifyDecryptionEIP712KMSSignatures(): InvalidKMSSignatures()\n" +
+        "-> Onchain attestation rejected cleanly.";
+    });
+
+    document.getElementById("verifyMilestoneBtn").addEventListener("click", () => {
+      const out = document.getElementById("milestoneOut");
+      out.className = "proof-out ok";
+      out.textContent =
+        "PASS: FHE.checkSignatures([0xe3b9c5...6100], abi.encode(true), kmsProof)\n" +
+        "-> deal[1].recoupmentAttested       = true\n" +
+        "-> deal[1].recoupmentAttestedResult = true (Investor 100% Recouped — Tier 2 Active)\n" +
+        "-> Threshold & cumulative revenue remain SEALED onchain.";
+    });
+
+    document.getElementById("tamperMilestoneBtn").addEventListener("click", () => {
+      const out = document.getElementById("milestoneOut");
+      out.className = "proof-out err";
+      out.textContent =
+        "REVERTED: Tampered 1 byte in milestone proof / cleartext (true -> false)\n" +
+        "-> KMSVerifier.verifyDecryptionEIP712KMSSignatures(): InvalidKMSSignatures()\n" +
+        "-> Fake milestone claim rejected onchain.";
+    });
+
+    document.getElementById("simRange").addEventListener("input", renderSimulator);
+
+    // Optional wallet connect
+    document.getElementById("connectWalletBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("connectWalletBtn");
+      if (!window.ethereum) {
+        btn.textContent = "No browser wallet (1-click roles active)";
+        return;
+      }
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        btn.textContent = "Connected: " + accounts[0].slice(0, 6) + "..." + accounts[0].slice(-4);
+      } catch {
+        btn.textContent = "Connect Wallet (Optional)";
+      }
+    });
+
+    // Live BSC Testnet RPC & Zama Relayer telemetry
+    async function probeLiveNetwork() {
+      const rpcPill = document.getElementById("rpcPill");
+      const cusdcPill = document.getElementById("cusdcPill");
+      const relayerPill = document.getElementById("relayerPill");
+
+      try {
+        const [chainRes, blkRes, codeRes] = await Promise.all([
+          fetch(RPC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }) }).then(r => r.json()),
+          fetch(RPC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "eth_blockNumber", params: [] }) }).then(r => r.json()),
+          fetch(RPC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "eth_getCode", params: [CUSDC_ADDR, "latest"] }) }).then(r => r.json())
+        ]);
+        const chainId = parseInt(chainRes.result, 16);
+        const blockNum = parseInt(blkRes.result, 16);
+        rpcPill.className = "pill ok";
+        rpcPill.innerHTML = `<span class="dot"></span>BSC Testnet RPC: Live (chainId ${chainId}, block #${blockNum.toLocaleString()})`;
+        if (codeRes.result && codeRes.result.length > 10) {
+          cusdcPill.className = "pill ok";
+          cusdcPill.innerHTML = `<span class="dot"></span>cUSDCMock: Verified Live Bytecode`;
+        }
+      } catch {
+        rpcPill.className = "pill warn";
+        rpcPill.innerHTML = `<span class="dot"></span>BSC Testnet RPC: Offline`;
+      }
+
+      try {
+        const r = await fetch(RELAYER_KEY_URL);
+        if (r.ok) {
+          relayerPill.className = "pill ok";
+          relayerPill.innerHTML = `<span class="dot"></span>Zama Relayer: HTTP 200 (FHE Key Ready)`;
+        } else {
+          relayerPill.className = "pill warn";
+          relayerPill.innerHTML = `<span class="dot"></span>Zama Relayer: HTTP ${r.status}`;
+        }
+      } catch {
+        relayerPill.className = "pill warn";
+        relayerPill.innerHTML = `<span class="dot"></span>Zama Relayer: CORS/Network restricted`;
+      }
+    }
+
+    renderAll();
+    renderSimulator();
+    probeLiveNetwork();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "rpcUrl": "https://bsc-testnet-rpc.publicnode.com",
+  "relayerUrl": "https://relayer.testnet.zama.org",
+  "status": "ready-to-broadcast-awaiting-faucet-tbnb",
+  "deployer": "0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D",
+  "faucetBlocker": "All BSC Testnet tBNB faucets (bnbchain.org/en/testnet-faucet, QuickNode, Google Cloud Web3) require human captcha/login. Once ~0.05 tBNB lands on the deployer address, run `forge script script/DeployWaterline.s.sol --rpc-url https://bsc-testnet-rpc.publicnode.com --broadcast`.",
+  "waterlineDeal": null,
+  "zamaProtocol": {
+    "cUSDCMock": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+    "usdcMockUnderlying": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
+    "aclHost": "0x9Adac873Ae2f737AF011f0778305Cff0B220ac36",
+    "hcuLimit": "0x7bDfa66E82659de3e47C6bc69E97B82f7142441E",
+    "inputVerifier": "0xDd378841F0125656b97818d9d371e1027Df4c424",
+    "kmsVerifier": "0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB",
+    "wrapperRegistry": "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43"
+  },
+  "foundryVerification": {
+    "testsPassed": 13,
+    "testsTotal": 13,
+    "solcVersion": "0.8.27",
+    "fhevmSolidity": "0.14.9",
+    "fhevmForge": "0.14.1",
+    "hcuProfile": {
+      "createDeal": {
+        "txHcu": 990288,
+        "depthHcu": 387032
+      },
+      "depositRevenue": {
+        "txHcu": 531064,
+        "depthHcu": 369000
+      },
+      "computeWaterfallTier": {
+        "txHcu": 4172096,
+        "depthHcu": 2233032
+      },
+      "allocateCollaborators": {
+        "txHcu": 4962096,
+        "depthHcu": 2679032
+      },
+      "claim": {
+        "txHcu": 531096,
+        "depthHcu": 369000
+      }
+    }
+  }
+}
