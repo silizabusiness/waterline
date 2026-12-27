@@ -27,7 +27,7 @@ Shielded pools (mixing/private transfers) cannot solve this because a recoupment
 |---|---|---|
 | [Live 1-Click Privacy Inspector](https://silizabusiness.github.io/waterline/) | Live BSC Testnet RPC & Zama Relayer telemetry, 6-role ACL switcher, Period-2 Scoped Auditor isolation, Zero-Figure Milestone proof, and 1-click Tamper Tests | Any browser (no wallet required) |
 | Live contract on BscScan Testnet | [`WaterlineDeal` @ `0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82`](https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82) with deal #1 created, funded with confidential cUSDC, distributed, auditor-scoped and milestone-published | Any browser |
-| `forge test -vv` | **10 / 13** FHEVM tests passing (zero dust loss, silent-zero transfer defense, strict ACL isolation, KMS reconciliation tamper reverts, HCU profile). 3 multi-period / milestone tests currently fail in the local `@fhevm/forge` mock with `HCUTransactionDepthLimitExceeded`; see limitations | Foundry 1.5+ |
+| `forge test -vv` | **13 / 13** FHEVM tests passing (`isolate = true` enforces real EIP-1153 per-tx HCU boundaries; covers straddling tiers, zero-dust remainder, silent-zero transfer defense, strict ACL isolation, period-scoped auditor, KMS reconciliation & zero-figure milestone tamper reverts, and HCU profile) | Foundry 1.5+ |
 | `deployments/bsc-testnet.json` | Live deployment address, block, bytecode check and every confirmed BSC Testnet tx hash with BscScan links | Any editor |
 
 ---
@@ -121,7 +121,6 @@ Live state read back from chain: `dealCount() = 1`, deal #1 "Aurora Records - Al
 2. **Per-deposit upper bound:** `_mulBps` uses `euint64` arithmetic to stay well below Zama's 5M HCU depth limit, supporting single deposits up to `type(uint64).max / 10_000 = 1.844e15` micro-cUSDC (~$1.84B per period).
 3. **Collaborator cap:** `MAX_COLLABORATORS = 8` ensures deterministic gas and HCU bounds inside `allocateCollaborators`.
 4. **Live coverage:** The live BSC Testnet seeding covers one period (Tier 1) end to end. Multi-period straddling is demonstrated in the web simulator.
-5. **Local test suite:** 3 of 13 Foundry tests (`test_straddlingDeposit_and_tier2PostRecoupment`, `test_zeroFigureMilestoneAttestation_and_tamperReverts`, `test_periodScopedAuditorDisclosure_surgicalACLBoundary`) currently revert with `HCUTransactionDepthLimitExceeded` in the local `@fhevm/forge` mock. The single-period live flow on BSC Testnet (deposit, tier computation, allocation, scoped auditor, milestone publication) executed successfully. The deployed bytecode is unchanged; this is disclosed rather than hidden.
 
 ---
 
