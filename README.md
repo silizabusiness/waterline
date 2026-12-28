@@ -4,6 +4,7 @@ Confidential multi-tier revenue recoupment waterfall on **BNB Smart Chain Testne
 
 - **Live 1-Click Privacy Inspector:** https://silizabusiness.github.io/waterline/
 - **Hackathon Track:** BNB Privacy Hackathon — Zama Confidential Onchain Finance
+- **Demo Video (79 s, narrated, 720p):** [waterline-demo.mp4 (GitHub Release v1.0.0)](https://github.com/silizabusiness/waterline/releases/download/v1.0.0/waterline-demo.mp4)
 
 ---
 
@@ -29,6 +30,17 @@ Shielded pools (mixing/private transfers) cannot solve this because a recoupment
 | Live contract on BscScan Testnet | [`WaterlineDeal` @ `0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82`](https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82) with deal #1 created, funded with confidential cUSDC, distributed, auditor-scoped and milestone-published | Any browser |
 | `forge test -vv` | **13 / 13** FHEVM tests passing (`isolate = true` enforces real EIP-1153 per-tx HCU boundaries; covers straddling tiers, zero-dust remainder, silent-zero transfer defense, strict ACL isolation, period-scoped auditor, KMS reconciliation & zero-figure milestone tamper reverts, and HCU profile) | Foundry 1.5+ |
 | `deployments/bsc-testnet.json` | Live deployment address, block, bytecode check and every confirmed BSC Testnet tx hash with BscScan links | Any editor |
+
+---
+
+## 60-Second Judge Path
+
+1. Open the [live Privacy Inspector](https://silizabusiness.github.io/waterline/). The status pills confirm BSC Testnet (chainId 97), the official cUSDCMock bytecode, and the Zama relayer.
+2. In **Live Onchain Deployment**, confirm deal #1 is read live with eth_call / eth_getCode: one period, tier computed, distributed, milestone published.
+3. Switch roles: **Funder**, **Collaborator A**, then **Period-2 Scoped Auditor**. The illustrative 3-period walkthrough shows each role seeing only the handles its Zama ACL allows. It is labeled separately from the live one-period deal.
+4. Click **Verify Period 1 KMS Proof On-Chain**. The page replays the real Zama KMS public-decryption proof with eth_call against the deployed contract; FHE.checkSignatures accepts it without revealing amounts.
+5. Click **Tamper Test (Flip 1 Byte)**. The same proof with one bit changed reverts on chain with ECDSAInvalidSignature().
+6. Move the straddle slider across the encrypted threshold to see x = x1 + x2 with zero dust.
 
 ---
 

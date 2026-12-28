@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <title>Waterline — Confidential Multi-Tier Revenue Waterfall on BNB Chain (Zama FHEVM)</title>
   <style>
     :root {
@@ -47,11 +48,18 @@
       padding-bottom: 20px;
       margin-bottom: 24px;
     }
+    .brand-row { display: flex; align-items: center; gap: 16px; }
+    .brand-logo { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 8px 28px rgba(56, 189, 248, 0.18); flex: none; }
+    .brand-kicker { color: #34d399; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
     .brand h1 {
       margin: 0;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #f8fafc 0%, #67e8f9 55%, #fcd34d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
     .brand p {
       margin: 6px 0 0;
@@ -286,7 +294,17 @@
       gap: 12px;
       margin: 12px 0;
     }
-    input[type="range"] { flex: 1; accent-color: var(--accent); }
+    input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
+    a { color: #7dd3fc; text-decoration-color: rgba(125, 211, 252, 0.45); text-underline-offset: 2px; }
+    a:hover { text-decoration-color: #7dd3fc; }
+    @media (max-width: 560px) {
+      .slider-row { flex-wrap: wrap; }
+      .slider-row label { min-width: 0 !important; }
+      .slider-row input[type="range"] { flex: 1 1 140px; }
+      #simVal { min-width: 0 !important; }
+      .brand-logo { width: 48px; height: 48px; }
+      .brand h1 { font-size: 30px; }
+    }
     .boundaries {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -317,7 +335,13 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>Waterline</h1>
+        <div class="brand-row">
+          <img class="brand-logo" src="./logo.svg" width="56" height="56" alt="Waterline logo" />
+          <div>
+            <div class="brand-kicker">BNB Privacy Hackathon &middot; Zama Confidential Onchain Finance</div>
+            <h1>Waterline</h1>
+          </div>
+        </div>
         <p>
           Confidential multi-tier revenue recoupment waterfall on BNB Smart Chain Testnet powered by
           <strong>Zama FHEVM</strong> &amp; ERC-7984 <code>cUSDCMock</code>. Splits straddling deposits
@@ -385,15 +409,16 @@
     <div class="role-bar" id="roleBar"></div>
     <div class="role-banner" id="roleBanner"></div>
 
-    <div class="section-title">2. Deal #1 — Studio Nova Game Revenue Waterfall (3 Periods)</div>
+    <div class="section-title">2. ACL Role Walkthrough — Illustrative 3-Period Scenario ("Studio Nova")</div>
+    <p class="desc" style="margin-top:-6px;">Client-side walkthrough of the contract's ACL rules across three periods, including a straddling Period 2. It is separate from the live on-chain deal shown above (deal #1, "Aurora Records", 1 period). The live ciphertext handles read from BSC Testnet are listed in the deployment panel.</p>
     <div class="waterfall-periods" id="periodsGrid"></div>
 
-    <div class="section-title">3. Live Privacy Inspector (Onchain Ciphertext Handles &amp; Zama ACL Boundaries)</div>
+    <div class="section-title">3. Privacy Inspector — ACL Boundary Walkthrough (Illustrative Scenario)</div>
     <div class="card">
       <h3>Handle-Level Access Matrix</h3>
       <p class="desc">
         Every financial parameter and balance is stored as a <code>bytes32</code> FHE ciphertext handle.
-        Switch roles above to observe real Zama ACL isolation — including <strong>Period-Scoped Auditor Disclosure</strong>
+        Handles below belong to the illustrative scenario in section 2 (the live deal #1 handles are in the deployment panel above). Switch roles above to observe the contract's Zama ACL isolation rules — including <strong>Period-Scoped Auditor Disclosure</strong>
         (Auditor sees Period 2 aggregate total only, denied on Period 1, Period 3, and every individual share).
       </p>
       <div class="table-wrap">
@@ -422,24 +447,24 @@
           and verified onchain via <code>FHE.checkSignatures</code>.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-green" id="verifyReconBtn">Verify Period 2 KMS Proof</button>
+          <button class="btn btn-green" id="verifyReconBtn">Verify Period 1 KMS Proof On-Chain</button>
           <button class="btn btn-danger" id="tamperReconBtn">Tamper Test (Flip 1 Byte)</button>
         </div>
-        <div class="proof-out" id="reconOut">Click "Verify Period 2 KMS Proof" to check KMS attestation for Period 2 reconciliation.</div>
+        <div class="proof-out" id="reconOut">Click "Verify Period 1 KMS Proof On-Chain" to replay the real Zama KMS public-decryption proof for live deal #1, period 1, through verifyReconciliation() on BSC Testnet (eth_call, no wallet, no gas).</div>
       </div>
 
       <div class="card">
         <h3>Zero-Figure Milestone Attestation (<code>verifyRecoupmentStatus</code>)</h3>
         <p class="desc">
           Calls <code>publishRecoupmentStatus(1)</code> to prove publicly onchain whether
-          <strong>Investor 100% Recouped / Tier 2 Active</strong> is true — without ever revealing the
+          <strong>investor 100% recouped / Tier 2 active</strong> — without ever revealing the
           recoupment threshold or cumulative revenue.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-green" id="verifyMilestoneBtn">Verify Recoupment Milestone</button>
           <button class="btn btn-danger" id="tamperMilestoneBtn">Tamper Test (Flip 1 Byte)</button>
         </div>
-        <div class="proof-out" id="milestoneOut">Click "Verify Recoupment Milestone" to verify deal.isRecouped via Zama KMS without leaking figures.</div>
+        <div class="proof-out" id="milestoneOut">Click "Verify Recoupment Milestone" to replay the real Zama KMS public-decryption proof for live deal #1's isRecouped through verifyRecoupmentStatus() on BSC Testnet (eth_call, no wallet, no gas).</div>
       </div>
     </div>
 
@@ -710,44 +735,55 @@
       renderInspector();
     }
 
-    // KMS Proof & Tamper Test buttons
-    document.getElementById("verifyReconBtn").addEventListener("click", () => {
-      const out = document.getElementById("reconOut");
-      out.className = "proof-out ok";
-      out.textContent =
-        "PASS: FHE.checkSignatures([0xd8a4f2...6100], abi.encode(true), kmsProof)\n" +
-        "-> period[2].reconciliationVerified = true\n" +
-        "-> period[2].reconciliationResult   = true (sum(allocations) == depositedAmount)\n" +
-        "-> Amounts revealed: NONE (0 bytes leaked)";
-    });
-
-    document.getElementById("tamperReconBtn").addEventListener("click", () => {
-      const out = document.getElementById("reconOut");
-      out.className = "proof-out err";
-      out.textContent =
-        "REVERTED: Tampered byte 0x01 flipped in decryptionProof / cleartext (true -> false)\n" +
-        "-> KMSVerifier.verifyDecryptionEIP712KMSSignatures(): InvalidKMSSignatures()\n" +
-        "-> Onchain attestation rejected cleanly.";
-    });
-
-    document.getElementById("verifyMilestoneBtn").addEventListener("click", () => {
-      const out = document.getElementById("milestoneOut");
-      out.className = "proof-out ok";
-      out.textContent =
-        "PASS: FHE.checkSignatures([0xe3b9c5...6100], abi.encode(true), kmsProof)\n" +
-        "-> deal[1].recoupmentAttested       = true\n" +
-        "-> deal[1].recoupmentAttestedResult = true (Investor 100% Recouped — Tier 2 Active)\n" +
-        "-> Threshold & cumulative revenue remain SEALED onchain.";
-    });
-
-    document.getElementById("tamperMilestoneBtn").addEventListener("click", () => {
-      const out = document.getElementById("milestoneOut");
-      out.className = "proof-out err";
-      out.textContent =
-        "REVERTED: Tampered 1 byte in milestone proof / cleartext (true -> false)\n" +
-        "-> KMSVerifier.verifyDecryptionEIP712KMSSignatures(): InvalidKMSSignatures()\n" +
-        "-> Fake milestone claim rejected onchain.";
-    });
+    // KMS Proof & Tamper Test buttons — real eth_call replay of Zama KMS public-decryption proofs
+    // against the live WaterlineDeal on BSC Testnet. Nothing is signed or sent; eth_call executes
+    // FHE.checkSignatures inside the deployed contract and returns success or the revert data.
+    const KMS_PROOFS = {
+      recon: { calldata: "0xe1c6bae900000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000001c807e4e61c6f944618f66e4f57dc64314ed68fef86b452023f4c6df4bac0b4842fdd0fb1d28ae054ff96eeb07259bddaccf80d706b40963044820a52f60aa1adbbd71b51df31d1267206fc9e3e090771560a948bdd60620fb6d131d6c2efc4a3a5e9190c21702a10f92859d05a81442f383af25139288eb003604573f041508a7c150a1b723927e78a4eb4c731d4a144288a5cbe1357632db7d4a30b4fdf4bea6611675652cfdd18ba57b89b36131cf710d065d32f726cb63cf2a990137e59cd08a272891bc8efdeeca319ef0b80ef34add36948296b2cf403adcdd01d39c916f4b64da3941e6f47256de147b2c536573f40452f02c72704d11fb4de8b667aabcf77993fce1be3cedf3a42831b4208ebea266a244fa84d86ef424879d03f74c357c1c9b06bbc608ba4d266bf9d9264a74bef1bbaefee3e55219c45d368b1d28304de6294a5fd1b88f902223665176cdbafc80e9ea0cb2118c280d68335a72c104ae538c5224a9f4e5246c43ad61001174e93b9c24d0c79ef62e66a55ddbe6f7c4cec10453dca191b0627ff2c912ad9678e3af46788e0e2c50e05642b87489a8bfc1894219812ac47555fb4398ef9965bb68a6f64b0ba67f9927734193528971f4cf6958cd273a9001c000000000000000000000000000000000000000000000000", label: "period[1].reconciled", value: "true (sum(allocations) == depositedAmount)" },
+      milestone: { calldata: "0x514696230000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001c80767489e50f1ce31b9e93b21486ffc6d0f452e7afe3a1d681b5c963da7d34a67294fa92c7d50aa8507b80157cbe4d55ab3b975b2b0318381eee2575a9be8b0c5e11cbbc3e711267edd27be738eda3b90c8c79f6c4144f4625e53dff015bf3847f74f10511e2264311d4309c30614dd53f689280340f4b6821b6d4918804ddc48bc681c667d2edde4fe63d86496c183c9c9a334862219be6ad1fa554bea571bbbbf79a01e46b1307650c6573ad2e87e430ca04c007428b99aad746137ea2f021ada94721ca3687f476411e59fb0ea48b47dc7a7ca7a90e86c42b8de431e459b69f06e7b413c5cdf22a65d18e1bfd141536e88e8681d13cc7fefe8754723f87b6964f48b8e1b0eade7b8094eff712a22d22e75e670c632a6fea94ba85ce91637a9061b27ce074f4124188f424e81592f66f0bebdefd328190f02af3eb5c15585b40b2af4225c1bc6a036e1cc8d18ff1b0a2ecc813e3706057eb8d3959c565241f85c31e38a218a362b3a00d467982ed9e3acd6a3f4f0cd1e8e745730f2590512048b2238d9241f1c9e73cace4ebc6752bc45780b8aad4133aef83d076af4242cc8330fbeb5b61f7744ca25ff944bc5528df1e7d92c5987d07979ee4fceef097d38ec25971e58a85b1c000000000000000000000000000000000000000000000000", label: "deal[1].isRecouped", value: "false (investor not yet fully recouped — still Tier 1)" }
+    };
+    const ERRORS = { "0xf645eedf": "ECDSAInvalidSignature()", "0x6475522d": "KMSInvalidSigner(address)" };
+    // The 456-byte KMS proof is the last dynamic argument; ABI encoding pads it with
+    // 24 zero bytes (456 mod 32 = 8), so the proof's last byte sits 24 bytes before the end.
+    function flipLastProofByte(hex) {
+      const i = hex.length - 2 - 24 * 2;
+      const b = parseInt(hex.slice(i, i + 2), 16) ^ 0x01;
+      return hex.slice(0, i) + b.toString(16).padStart(2, "0") + hex.slice(i + 2);
+    }
+    async function replayProof(kind, tamper, outId) {
+      const out = document.getElementById(outId);
+      const p = KMS_PROOFS[kind];
+      const data = tamper ? flipLastProofByte(p.calldata) : p.calldata;
+      out.className = "proof-out";
+      out.textContent = "eth_call " + (kind === "recon" ? "verifyReconciliation(1, 1, cleartext, kmsProof)" : "verifyRecoupmentStatus(1, cleartext, kmsProof)") + " on BSC Testnet…";
+      try {
+        const r = await fetch(RPC_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: WATERLINE_ADDR, data }, "latest"] }) });
+        const j = await r.json();
+        if (j.error) {
+          const rd = (j.error.data && typeof j.error.data === "string") ? j.error.data : "";
+          const sel = rd.slice(0, 10);
+          out.className = "proof-out err";
+          out.textContent = "REVERTED on BSC Testnet: " + (ERRORS[sel] || j.error.message) + (sel ? "  [selector " + sel + "]" : "") +
+            "\n-> Last byte of the 456-byte KMS decryption proof flipped (1 bit changed)" +
+            "\n-> FHE.checkSignatures rejected the proof inside the deployed WaterlineDeal" +
+            "\n-> Forged or altered attestation cannot be recorded.";
+        } else {
+          out.className = "proof-out ok";
+          out.textContent = "SUCCESS on BSC Testnet: FHE.checkSignatures accepted the KMS proof" +
+            "\n-> " + p.label + " = " + p.value +
+            "\n-> Amounts revealed: NONE (only the boolean is public)" +
+            "\n-> Read-only eth_call: the deployed contract executed the check, and on-chain state is unchanged.";
+        }
+      } catch (e) {
+        out.className = "proof-out err";
+        out.textContent = "RPC error: " + e.message;
+      }
+    }
+    document.getElementById("verifyReconBtn").addEventListener("click", () => replayProof("recon", false, "reconOut"));
+    document.getElementById("tamperReconBtn").addEventListener("click", () => replayProof("recon", true, "reconOut"));
+    document.getElementById("verifyMilestoneBtn").addEventListener("click", () => replayProof("milestone", false, "milestoneOut"));
+    document.getElementById("tamperMilestoneBtn").addEventListener("click", () => replayProof("milestone", true, "milestoneOut"));
 
     document.getElementById("simRange").addEventListener("input", renderSimulator);
 
