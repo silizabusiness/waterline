@@ -1,5 +1,11 @@
 # Waterline
 
+![Waterline](docs/profile/waterline-banner.png)
+
+![Waterline live inspector](docs/profile/waterline-screen-1.png)
+
+![Waterline KMS proof and tamper test](docs/profile/waterline-screen-2.png)
+
 Confidential multi-tier revenue recoupment waterfall on **BNB Smart Chain Testnet (chainId 97)** powered by **Zama FHEVM** (`@fhevm/solidity` 0.14.9) and ERC-7984 `cUSDCMock`.
 
 - **Live 1-Click Privacy Inspector:** https://silizabusiness.github.io/waterline/
