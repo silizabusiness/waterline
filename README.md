@@ -2,6 +2,10 @@
 
 ![Waterline](docs/profile/waterline-banner.png)
 
+[![BNB Testnet](https://img.shields.io/badge/BNB_Testnet-Chain_97-f0b90b?style=flat-square)](https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82)
+[![Tests](https://img.shields.io/badge/forge_tests-13%2F13_passing-2dd4bf?style=flat-square)](#run-tests-locally)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=flat-square)](https://silizabusiness.github.io/waterline/)
+
 ![Waterline live inspector](docs/profile/waterline-screen-1.png)
 
 ![Waterline KMS proof and tamper test](docs/profile/waterline-screen-2.png)
@@ -11,6 +15,7 @@ Confidential multi-tier revenue recoupment waterfall on **BNB Smart Chain Testne
 - **Live 1-Click Privacy Inspector:** https://silizabusiness.github.io/waterline/
 - **Hackathon Track:** BNB Privacy Hackathon — Zama Confidential Onchain Finance
 - **Demo Video (79 s, narrated, 720p):** [waterline-demo.mp4 (GitHub Release v1.0.0)](https://github.com/silizabusiness/waterline/releases/download/v1.0.0/waterline-demo.mp4)
+- **Pitch Deck (PDF):** [`docs/profile/waterline-pitch-deck.pdf`](docs/profile/waterline-pitch-deck.pdf)
 
 ---
 
