@@ -1,3 +1,28 @@
+<p align="center"><img src="media/readme-hero.jpg" alt="Waterline live inspector: confidential revenue recoupment waterfall on Zama FHEVM" width="100%"></p>
+
+<p align="center"><strong>A confidential multi-tier revenue recoupment waterfall: encrypted deposits split across recoupment tiers on Zama FHEVM.</strong></p>
+
+<p align="center">
+  <a href="https://silizabusiness.github.io/waterline/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/Video-334155?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video">
+  <a href="https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82"><img src="https://img.shields.io/badge/WaterlineDeal-f0b90b?style=for-the-badge" alt="WaterlineDeal"></a>
+</p>
+
+**Demo video (YouTube):** `VIDEO_URL_PENDING`
+
+### Verify in 30 seconds
+
+| # | Check | Open | What you should see |
+|---|---|---|---|
+| 1 | Live privacy inspector | [silizabusiness.github.io/waterline](https://silizabusiness.github.io/waterline/) | Live BSC Testnet RPC and Zama relayer status, the role ACL switcher, period-scoped auditor isolation and tamper tests, no wallet required |
+| 2 | WaterlineDeal on BSC Testnet | [0x459B…4F82](https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82) | The live confidential waterfall contract |
+| 3 | Deploy transaction | [tx 0x4efc…6693](https://testnet.bscscan.com/tx/0x4efc368a69287b4d00bea4417a943d752058df3851c996a4073a3be69a316693) | The successful deployment (block 150,962,080) |
+| 4 | Encrypted revenue deposit | [tx 0x395e…e383](https://testnet.bscscan.com/tx/0x395e5c32bf8ddfe0f1e58bd9ece8ff71bdb26079068f96e4863118471a76e383) | `depositRevenue(1, enc 400 cUSDC)` into period 1 |
+| 5 | Waterfall tier computation | [tx 0xcf79…55a2](https://testnet.bscscan.com/tx/0xcf79ceab693848ac02ddcb2163038a80ff37fb3ee88dd7ebad826fcfcc7755a2) | `computeWaterfallTier(1, 1)` over encrypted thresholds |
+| 6 | Deployment record | [deployments/bsc-testnet.json](https://github.com/silizabusiness/waterline/blob/main/deployments/bsc-testnet.json) | Addresses, bytecode check and every confirmed transaction |
+
+---
+
 # Waterline
 
 ![Waterline](docs/profile/waterline-banner.png)
