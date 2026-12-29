@@ -295,6 +295,8 @@
       margin: 12px 0;
     }
     input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
+    /* Mobile QA: let long on-chain addresses and hashes wrap instead of widening the page */
+    #liveContractLink, #liveContractLink code { overflow-wrap: anywhere; word-break: break-all; }
     a { color: #7dd3fc; text-decoration-color: rgba(125, 211, 252, 0.45); text-underline-offset: 2px; }
     a:hover { text-decoration-color: #7dd3fc; }
     @media (max-width: 560px) {
