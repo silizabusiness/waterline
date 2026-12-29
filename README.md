@@ -4,11 +4,11 @@
 
 <p align="center">
   <a href="https://silizabusiness.github.io/waterline/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
-  <img src="https://img.shields.io/badge/Video-334155?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video">
+  <a href="https://github.com/silizabusiness/waterline/releases/download/v1.0.0/waterline-demo.mp4"><img src="https://img.shields.io/badge/Video-Watch_demo_MP4-e11d48?style=for-the-badge" alt="Demo video"></a>
   <a href="https://testnet.bscscan.com/address/0x459B0Ef731F3b14a2C9cf9D7f0136E5a79B24F82"><img src="https://img.shields.io/badge/WaterlineDeal-f0b90b?style=for-the-badge" alt="WaterlineDeal"></a>
 </p>
 
-**Demo video (YouTube):** `VIDEO_URL_PENDING`
+**Demo video:** [https://github.com/silizabusiness/waterline/releases/download/v1.0.0/waterline-demo.mp4](https://github.com/silizabusiness/waterline/releases/download/v1.0.0/waterline-demo.mp4)
 
 ### Verify in 30 seconds
 
